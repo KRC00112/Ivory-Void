@@ -1,8 +1,13 @@
 /************************************GAME BOARD CSS****************************/
 .gameboard-header{
     display: flex;
-    /*background-color: #d11010;*/
     align-items: center;
+    gap: 10px;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    box-sizing: border-box;
+    width: calc(var(--cell-size) * 8 + 4px);
     padding:2px;
 
 }
@@ -12,52 +17,57 @@
 .gameplay-area{
     display: flex;
     flex-direction: column;
-    /*background-color: rebeccapurple;*/
+    flex: 1;
+    width: 100%;
 }
 .game-and-panel{
-    display: flex;
-    background: #ff3375;
-    box-shadow: -10px 10px lightblue;
-
+    display: grid;
+    flex: 1;
+    justify-content: center;
+    align-content: center;
+    grid-template-columns: max-content minmax(0, 400px);
+    grid-template-rows: auto max-content;
+    gap: 12px;
 }
 .player-control-panel{
     border: 3px solid black;
-    margin-block: 1px;
-    margin-left:2px;
-    width:400px;
-    padding:10px;
+    box-sizing: border-box;
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+    max-width: 400px;
+    padding: clamp(10px, 1.5vw, 16px);
 
 }
 
 .board{
-    height: 100vh;
-    /*background-image:url("/map/world_map.png");*/
-    /*background-repeat: no-repeat;*/
-    /*background-size: cover;*/
-
-    width: 100vw;
+    --cell-size: clamp(36px, min(140px, calc((100vw - 460px) / 8), calc((100dvh - 120px) / 8)), 140px);
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    padding: clamp(8px, 2vw, 20px);
     background-color: white;
     color: black;
     position: relative;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: stretch;
+    justify-content: flex-start;
     flex-direction: column;
-    /*background-color: #34da34;*/
-
-
 }
 
 .game-over-screen{
-    max-width:500px ;
-    min-width:500px ;
+    box-sizing: border-box;
+    max-width: min(500px, calc(100vw - 32px));
     min-height: fit-content;
-    width: fit-content;
+    width: min(500px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
     position: absolute;
     background: rgba(60, 60, 59, 0.90);
     border: 2px solid #e2e2dd90;
     padding: 10px;
-    overflow-y: hidden;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     z-index: 1;
@@ -68,30 +78,65 @@
 
 
 .cell {
-    background-color: #d88e45;
-    border: 0.5px solid white;
-    height: 75px;
-    width: 75px;
+    box-sizing: border-box;
+    flex: 0 0 var(--cell-size);
+    position: relative;
+    overflow: hidden;
+    /* border: 1px solid #777; */
+    height: var(--cell-size);
+    width: var(--cell-size);
     display: flex;
     align-items: center;
     justify-content: center;
-    user-select: none
-
-
+    font-size: clamp(9px, 1.1vw, 14px);
+    text-align: center;
+    user-select: none;
 }
 
-.cell:hover{
-    background-color: #eda45b;
+.cell-pixels {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(0, 1fr));
 }
 
+.cell-pixel-white {
+    background-color: #fff;
+}
+
+.cell-pixel-black {
+    background-color: #000;
+}
+
+.cell img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.full-board,
+.board-columns {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+
+.full-board{
+    border: 2px solid black;
+    grid-column: 1;
+    grid-row: 2;
+    width: fit-content;
+}
 
 .board-columns {
-
     width: fit-content;
-    /*display: grid;*/
-    /*grid-template-columns: repeat(8, 80px);*/
-    /*gap: 0;*/
     display: flex;
+    
 
 }
 
@@ -117,18 +162,15 @@
 
 .playerSelectBorder{
     border: 5px solid #45ed45;
-    background-color: #eda45b;
 }
 
 .enemySelectBorder{
     border: 5px solid #ff0026;
-    background-color: #eda45b;
 
 }
 
 .attackLocationsSelectBorder{
     border: 1px solid #fae800;
-    background-color: #eda45b;
 
 }
 
@@ -172,4 +214,49 @@
     color: white;
 
 
+}
+
+@media (max-width: 1100px) {
+    .board {
+        --cell-size: max(36px, min(120px, calc((100vw - 32px) / 8), calc((100dvh - 120px) / 8)));
+        justify-content: flex-start;
+    }
+
+    .gameplay-area {
+        width: 100%;
+    }
+
+    .game-and-panel {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        justify-items: center;
+        align-content: start;
+    }
+
+    .player-control-panel {
+        grid-column: 1;
+        grid-row: 3;
+        height: auto;
+        overflow-y: visible;
+        width: min(100%, 600px);
+        max-width: 600px;
+    }
+
+    .inventory-items {
+        flex-wrap: wrap;
+    }
+
+    .inventory-items-btn {
+        padding: clamp(8px, 2vw, 20px);
+    }
+}
+
+@media (min-width: 1101px) {
+    .player-control-panel {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: start;
+        height: calc(var(--cell-size) * 8 + 4px);
+        overflow-y: auto;
+    }
 }

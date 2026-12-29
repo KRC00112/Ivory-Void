@@ -63,7 +63,7 @@ function MapAndSelector({MissionsList,selectedMission,handleMissionSelect}) {
 
                         <div className="map-window" ref={mapContainerRef}>
                             <TransformComponent>
-                                <img ref={mapRef} src={import.meta.env.BASE_URL + "/map/world_map.png"} alt="map" width='9216px' style={{color:"white"}}/>
+                                <img ref={mapRef} src={import.meta.env.BASE_URL + "/map/world_map_4096.webp"} alt="map" width='4096px' style={{color:"white"}}/>
 
 
                                 {MissionsList.map(location => {

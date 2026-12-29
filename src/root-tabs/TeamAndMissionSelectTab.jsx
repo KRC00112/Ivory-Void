@@ -34,7 +34,7 @@ function TeamAndMissionSelectTab({fullDataset,fullDevelopmentDataset,itemFor, it
                 </div>}
             <div className='team-selection-and-mission-start'>
                 <section className='team-members-and-mission-select-section'>
-                    <ListBox listTypeLabel={"Pick Your Team"} list={ScoutTeamData} selectedItemId={selectedIds} handleListItemClick={onListNameClick} showAP={true}/>
+                    <ListBox listTypeLabel={"Pick Your Team"} list={ScoutTeamData} selectedItemId={selectedIds} handleListItemClick={onListNameClick} showAP={true} emptyMessage="Assign members to the scout team to start a mission."/>
                     <div className='header-and-map-and-missions'>
                         <div className='select-mission-header'><TypeAnimation
 

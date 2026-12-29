@@ -131,33 +131,35 @@ function DevelopmentScreenController({developmentType,rAndDLevel,scoutTeamLevel,
 
                 </ul>
                 <section className='items-to-develop'>
-                    <ul className='items-to-develop-list'>
-                        {itemTypeName[itemTabType][1]?.map((item) => (
+                    {itemTypeName[itemTabType][1]?.length > 0 ?
+                        <ul className='items-to-develop-list'>
+                            {itemTypeName[itemTabType][1].map((item) => (
 
-                            <li key={`${itemTabType}-${item.id}`}>
+                                <li key={`${itemTabType}-${item.id}`}>
 
-                                <ItemCard
-                                    itemName={item.name}
-                                    itemRandDlevelReq={item.rd_team_level_required}
-                                    itemKitchenStaffReq={item.kitchen_staff_level_required}
-                                    itemScoutTeamReq={item.scout_team_level_required}
-                                    itemDevelopmentTime={item.time_to_develop}
-                                    itemApCost={item.ap_consumption}
-                                    itemDesc={item.description}
-                                    itemDmg={item.dmg}
-                                    itemHealthRecovery={item.health_recovered}
-                                    itemApRecovery={item.ap_recovered}
-                                    itemResources={item.resources}
-                                    itemDevelopmentStatus={item.development_status}
-                                    rAndDLevel={rAndDLevel}
-                                    scoutTeamLevel={scoutTeamLevel}
-                                    kitchenStaffLevel={kitchenStaffLevel}
-                                    changeDevelopmentStatus={changeDevelopmentStatus}
-                                    fullDevelopmentDataset={fullDevelopmentDataset}
-                                    acquiredResourcesList={acquiredResourcesList}/>
-                            </li>
-                        ))}
-                    </ul>
+                                    <ItemCard
+                                        itemName={item.name}
+                                        itemRandDlevelReq={item.rd_team_level_required}
+                                        itemKitchenStaffReq={item.kitchen_staff_level_required}
+                                        itemScoutTeamReq={item.scout_team_level_required}
+                                        itemDevelopmentTime={item.time_to_develop}
+                                        itemApCost={item.ap_consumption}
+                                        itemDesc={item.description}
+                                        itemDmg={item.dmg}
+                                        itemHealthRecovery={item.health_recovered}
+                                        itemApRecovery={item.ap_recovered}
+                                        itemResources={item.resources}
+                                        itemDevelopmentStatus={item.development_status}
+                                        rAndDLevel={rAndDLevel}
+                                        scoutTeamLevel={scoutTeamLevel}
+                                        kitchenStaffLevel={kitchenStaffLevel}
+                                        changeDevelopmentStatus={changeDevelopmentStatus}
+                                        fullDevelopmentDataset={fullDevelopmentDataset}
+                                        acquiredResourcesList={acquiredResourcesList}/>
+                                </li>
+                            ))}
+                        </ul> :
+                        <p className='no-items-to-develop'>No items to develop yet</p>}
 
                 </section>
 

@@ -1,4 +1,4 @@
-function ListBox({listTypeLabel, list, selectedItemId, handleListItemClick,showAP}){
+function ListBox({listTypeLabel, list, selectedItemId, handleListItemClick,showAP,emptyMessage}){
 
 
     if(Array.isArray(selectedItemId)){
@@ -8,6 +8,7 @@ function ListBox({listTypeLabel, list, selectedItemId, handleListItemClick,showA
             <div className='members-list-box'>
                 <div className='members-list-box-heading'>{listTypeLabel}</div>
                 <ul className='members-list'>
+                    {list.length===0 && emptyMessage && <li className='member-list-names empty-members-message'>{emptyMessage}</li>}
                     {list.map((member) => (
                         <li key={member.id}
                             className={` member-list-names ${selectedItemId.find(obj=>obj===member.id)? "selected bg-white text-black font-bold" : ''}`}>
@@ -27,6 +28,7 @@ function ListBox({listTypeLabel, list, selectedItemId, handleListItemClick,showA
         <div className='members-list-box'>
             <div className='members-list-box-heading'>{listTypeLabel}</div>
             <ul className='members-list'>
+                {list.length===0 && emptyMessage && <li className='member-list-names empty-members-message'>{emptyMessage}</li>}
                 {list.map((member) => (
                     <li key={member.id}
                         className={` member-list-names ${member.id === selectedItem?.id ? "selected bg-white text-black font-bold" : ''}`}>

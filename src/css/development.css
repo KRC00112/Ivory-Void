@@ -85,6 +85,17 @@
     }
 
 }
+
+.no-items-to-develop{
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    height: 100%;
+    margin: 0;
+    font-size: 1 rem;
+    text-align: left;
+}
+
 .item-card{
     background: #ffffff60;
     border: 2px solid #ffffff;

@@ -60,7 +60,7 @@ function StaffListAndDetails({departmentTab,fullDataset,onKickOutClick,onTransfe
                             ))}
                         </select>
                     </div>
-                 <ListBox listTypeLabel={"Names"} list={membersList} selectedItemId={selectedId} handleListItemClick={onListNameClick}/>
+                 <ListBox listTypeLabel={"Names"} list={membersList} selectedItemId={selectedId} handleListItemClick={onListNameClick} emptyMessage="No team members yet"/>
                 </div>
 
                 <div className='member-profile-image-box'>

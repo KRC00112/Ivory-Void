@@ -2,6 +2,41 @@ import './index.css'
 import './css/game-board.css'
 import {useEffect, useRef, useState} from "react";
 
+const BOARD_PIXEL_ROWS = [
+    'WWWWWWWWWWWWWWWWWWBBBBBWWWWWWWWW',
+    'WWWWWWWWWWWWWWWWWWWWBBBBWWWWWWWW',
+    'WWWWWWWWWWWWWWWWWWWWWBBBWWWWWWWW',
+    'WWWWWWWWWWWWWWWWWWWWWWBBBWWWWWWW',
+    'BWWWWWWWWWWWWWWWWWWWWWWWBWWWWWWW',
+    'BWWWWWWWWWWWWWWWWWWWWWWBWWWWWWWW',
+    'BWWWWWWWWWWWWWWWWWWWWWBBBWWWWWWW',
+    'BBWWWWWWWWWWBBWWWWWWWWBBBWWWWWWW',
+    'BBBBWWWBWWWWBBWWWWWWWWBBBWWWWWWW',
+    'BBWBBBBBWWWBBBWWWWWWWWBBBWWWWWWW',
+    'BBBBBBBBBWBBBBWWWWWWWBBBBWWWWWWW',
+    'BBBBBBBBBBBBBBBWWWWWWBBBWWWWWWWW',
+    'BBBBBWBBWBBBBBBBWWWWBBBBWWWWWWWW',
+    'WBBBBBWBWBBBBBBBWWWWBWWWWWWWWWWW',
+    'WBBBBWBBBBBBBBBBBBWBBWWWWWWWWWWW',
+    'WWWWBWBBBWBBBBBBBBWBBWWWWWWWWWWW',
+    'WWWWWWBBBBBBBBBBBBBBWWWWWWWWWWWW',
+    'WWWWWWBBBBWBBBBBBBBBWWWWWWWWWWWW',
+    'WWWWWWBBBBBBBBBBBBBBWBWWWWWWWWWW',
+    'WWWWWWBWBBBBBWBBBWWWWBBBBBWWWWWW',
+    'WWWWWWBBBBBBWBBBWWWWWBBBBBWWWWWW',
+    'WWWWBWBWBWWWBBBBBWWBBBBBBBWWWWWW',
+    'WWWWBWWWWWWWWWBBBBWBBBBBBBWWWWWW',
+    'WWWWWWWWWWWWWWWBBBWBBBBBBWWWWWWW',
+    'WWWWWWWWWWWWWWWWBBBWBBBBBWWWWWWW',
+    'WWWWWWWWWWWWWWWWBBBBWBBBWWWWWWWW',
+    'WWWWWWWWWWWWWWWWWWWBWWWWWWWWWWWW',
+    'WWWWWWWWWWWWWWWWWWBWWWWWWWWWWWWW',
+    'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW',
+    'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW',
+    'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW',
+    'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW'
+];
+
 
 function calculateAP(member){
     return 7+Math.floor((member?.scoutSkill)/12);
@@ -465,9 +500,19 @@ function GameBoard({quitMissionGameBoard,mappedDataset, mappedMission,addReward,
     }, [playerCells]);
 
 
-
-
     function Cell({cellNumber,row,column}){
+        const cellPixels = [];
+        for (let pixelRow = 0; pixelRow < 4; pixelRow++) {
+            for (let pixelColumn = 0; pixelColumn < 4; pixelColumn++) {
+                const pixel = BOARD_PIXEL_ROWS[row * 4 + pixelRow]?.[column * 4 + pixelColumn];
+                cellPixels.push(
+                    <span
+                        key={`${pixelRow}-${pixelColumn}`}
+                        className={pixel === 'B' ? 'cell-pixel-black' : 'cell-pixel-white'}
+                    />
+                );
+            }
+        }
         let imageSrc='';
         let id=null
         playerCells.map((obj)=>{
@@ -498,16 +543,17 @@ function GameBoard({quitMissionGameBoard,mappedDataset, mappedMission,addReward,
             })
         }
         return <div className={`cell ${borderCellDesign}`} title={id} onClick={()=>onCellClick(id,row,column,imageSrc)}>
-            {imageSrc===''? `${cellNumber} (${row},${column})` :<img src={ import.meta.env.BASE_URL + `/gameplay_files/${imageSrc}`} alt='cell' />}
+            <div className="cell-pixels" aria-hidden="true">{cellPixels}</div>
+            {imageSrc===''? `` :<img src={ import.meta.env.BASE_URL + `/gameplay_files/${imageSrc}`} alt='cell' />}
         </div>
     }
 
 
     let playerStats=playerCells.map(obj=>{
-        return <div key={obj.id}>{obj.name.slice(0,obj.name.indexOf(" "))} | AP: {obj.AP} | life:{obj.life}</div>;
+        return <div className="roster-stat" key={obj.id}>{obj.name.slice(0,obj.name.indexOf(" "))} | AP: {obj.AP} | life:{obj.life}</div>;
     })
     let enemyStats=enemyCells.map((obj)=>{
-        return <div key={obj.id}>Enemy {obj.id[1]} | AP: {obj.AP} | life:{obj.life}</div>;
+        return <div className="roster-stat" key={obj.id}>Enemy {obj.id[1]} | AP: {obj.AP} | life:{obj.life}</div>;
     })
 
     return (
@@ -522,13 +568,12 @@ function GameBoard({quitMissionGameBoard,mappedDataset, mappedMission,addReward,
                                 permanentlyDiscardSelectedPlayers={permanentlyDiscardSelectedPlayers}/>
                 </div>}
             <div  className='gameplay-area'>
-                <div className="gameboard-header">
-                    <button className='go-back-button' onClick={()=>{confirm("Quit Mission?") && quitMissionGameBoard("normalExit")}}> Go Back </button>
-                    <div>{mappedMission.name}</div>
-                </div>
-
                 <div className="game-and-panel">
-                    <ul>{arr.map(( subArr,i) => (
+                    <div className="gameboard-header">
+                        <button className='go-back-button' onClick={()=>{confirm("Quit Mission?") && quitMissionGameBoard("normalExit")}}> Go Back </button>
+                        <div>{mappedMission.name}</div>
+                    </div>
+                    <ul className='full-board'>{arr.map(( subArr,i) => (
                         <ul key={i} className='board-columns'>{
                             subArr.map((el,j)=> {
                                 return <Cell key={el} cellNumber={el} row={i} column={j}/>
@@ -546,22 +591,31 @@ function GameBoard({quitMissionGameBoard,mappedDataset, mappedMission,addReward,
 function ControlPanel({playerStats,enemyStats,playerCells,selectedPlayerCellId,currentActiveItemId,handleOnClickEndTurnBtn,onInventoryItemClick,activeEnemyCellId}){
     return(
         <div className='player-control-panel'>
-            <div className='players-list'>{playerStats}</div>
+            <section className="control-panel-section">
+                <h2 className="control-panel-heading">Scout team</h2>
+                <div className='players-list'>{playerStats}</div>
+            </section>
             <button className='end-turn-btn' onClick={handleOnClickEndTurnBtn} disabled={activeEnemyCellId!==""}>{activeEnemyCellId===""?"END TURN":"ENEMY TURN"}</button>
-            <div>{enemyStats}</div>
-            <div className="inventory-items">
-                {playerCells.map(player=>{
-                    if(player.id===selectedPlayerCellId){
-                        return player.inventory.map((item)=>{
-                            return <div key={item.id}>
-                                <button  className={`inventory-items-btn ${player.id+"-"+item.id===currentActiveItemId? 'active-click':''}`} onClick={()=>onInventoryItemClick(player.id+"-"+item.id)}>
-                                    {item.name}
-                                </button>
-                            </div>
-                        })
-                    }
-                })}
-            </div>
+            <section className="control-panel-section">
+                <h2 className="control-panel-heading">Hostiles</h2>
+                <div className="enemy-list">{enemyStats}</div>
+            </section>
+            <section className="control-panel-section">
+                <h2 className="control-panel-heading">Equipment</h2>
+                <div className="inventory-items">
+                    {playerCells.map(player=>{
+                        if(player.id===selectedPlayerCellId){
+                            return player.inventory.map((item)=>{
+                                return <div key={item.id}>
+                                    <button  className={`inventory-items-btn ${player.id+"-"+item.id===currentActiveItemId? 'active-click':''}`} onClick={()=>onInventoryItemClick(player.id+"-"+item.id)}>
+                                        {item.name}
+                                    </button>
+                                </div>
+                            })
+                        }
+                    })}
+                </div>
+            </section>
         </div>
     )
 }

@@ -60,6 +60,7 @@
 
 }
 .members-list{
+    position: relative;
     background: #e2e2dd60;
     overflow-y: auto;
     height:100%;
@@ -70,6 +71,12 @@
 
 
 }
+
+.members-list .empty-members-message{
+    padding-left: 10px;
+    color: white;
+}
+
 .members-list-box-heading{
     color: white;
     display: flex;
@@ -125,6 +132,10 @@
 
 }
 
+.member-list-names.empty-members-message:hover{
+    background: transparent;
+    color: white;
+}
 
 /******************** MEMBERS STATS BOX CSS *******************/
 
